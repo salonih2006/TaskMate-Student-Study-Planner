@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TaskMate is a student task and study planner that helps organize assignments, deadlines and study sessions." />
+  <title>TaskMate | Student Study Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="TaskMate home">
+        <span class="brand-mark">✓</span><span>task<span class="brand-light">mate</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item" data-view="tasks"><span>☷</span> My Tasks <span class="nav-count" id="navTaskCount">0</span></button>
+        <button class="nav-item" data-view="schedule"><span>▣</span> Study Schedule</button>
+      </nav>
+      <div class="side-label side-label-spaced">FILTERS</div>
+      <nav class="nav-list" aria-label="Task filters">
+        <button class="nav-item" data-filter="all"><span class="dot dot-purple"></span> All Tasks</button>
+        <button class="nav-item" data-filter="pending"><span class="dot dot-orange"></span> Pending</button>
+        <button class="nav-item" data-filter="completed"><span class="dot dot-green"></span> Completed</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card">
+          <div class="tip-icon">✦</div>
+          <strong>Small steps, big results.</strong>
+          <p>Stay consistent. Your progress adds up every day.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">S</div>
+          <div><strong>Student Workspace</strong><small>Personal planner</small></div>
+          <span class="profile-menu">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">✓</span> taskmate</div>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbTitle">Dashboard</strong></div>
+        <div class="top-actions">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search tasks..." aria-label="Search tasks"></label>
+          <button class="icon-btn theme-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">☾</button>
+          <button class="primary-btn top-add" id="openTaskModal"><span>＋</span> Add Task</button>
+        </div>
+      </header>
+
+      <section class="page-section" id="dashboardView">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL WORKSPACE</div>
+            <h1>Good day, <span>achiever!</span> <span class="wave">✦</span></h1>
+            <p class="subtitle">Plan your work, manage your time, and make progress every day.</p>
+          </div>
+          <div class="date-chip"><span>▦</span><span id="todayLabel">Today</span></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card stat-purple"><div class="stat-top"><span>Total tasks</span><span class="stat-icon">☷</span></div><strong id="totalTasks">0</strong><small>Tasks in your workspace</small></article>
+          <article class="stat-card stat-blue"><div class="stat-top"><span>In progress</span><span class="stat-icon">◷</span></div><strong id="pendingTasks">0</strong><small>Keep moving forward</small></article>
+          <article class="stat-card stat-green"><div class="stat-top"><span>Completed</span><span class="stat-icon">✓</span></div><strong id="completedTasks">0</strong><small>Great work so far</small></article>
+          <article class="stat-card stat-orange"><div class="stat-top"><span>Due today</span><span class="stat-icon">⚑</span></div><strong id="dueToday">0</strong><small>Stay on top of deadlines</small></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel task-panel">
+            <div class="panel-heading"><div><h2>My tasks</h2><p>Your latest tasks and assignments</p></div><button class="text-btn" data-view="tasks">View all <span>→</span></button></div>
+            <div class="task-list" id="dashboardTaskList"></div>
+            <div class="empty-state" id="dashboardEmpty"><div class="empty-art">✓</div><strong>Your workspace is clear!</strong><p>Add a task to start planning your day.</p><button class="primary-btn" id="emptyAddTask">＋ Create your first task</button></div>
+          </section>
+          <section class="panel progress-panel">
+            <div class="panel-heading"><div><h2>Your progress</h2><p>A little progress each day</p></div><span class="mini-badge">THIS WEEK</span></div>
+            <div class="progress-ring-wrap"><div class="progress-ring" id="progressRing"><div class="ring-inner"><strong id="progressPercent">0%</strong><small>completed</small></div></div></div>
+            <div class="progress-legend"><span><i class="legend-dot purple"></i> Completed</span><strong id="progressFraction">0 of 0 tasks</strong></div>
+            <div class="progress-track"><span id="progressBar"></span></div>
+            <div class="quote-box"><span>✦</span><p id="motivationText">Start where you are. Use what you have. Do what you can.</p></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page-section hidden" id="tasksView">
+        <div class="section-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> STAY ORGANIZED</div><h1>My Tasks</h1><p class="subtitle">Everything you need to get done, all in one place.</p></div><button class="primary-btn" id="tasksAddButton">＋ Add New Task</button></div>
+        <div class="filter-row"><button class="filter-chip active" data-task-filter="all">All tasks</button><button class="filter-chip" data-task-filter="pending">Pending</button><button class="filter-chip" data-task-filter="completed">Completed</button><select id="priorityFilter" aria-label="Filter by priority"><option value="all">All priorities</option><option value="High">High priority</option><option value="Medium">Medium priority</option><option value="Low">Low priority</option></select></div>
+        <div class="task-list full-task-list" id="allTaskList"></div>
+        <div class="empty-state hidden" id="tasksEmpty"><div class="empty-art">☷</div><strong>No tasks found</strong><p>Try changing your filters or add a new task.</p><button class="primary-btn" id="tasksEmptyAdd">＋ Add a task</button></div>
+      </section>
+
+      <section class="page-section hidden" id="scheduleView">
+        <div class="eyebrow"><span class="eyebrow-line"></span> MAKE TIME FOR WHAT MATTERS</div>
+        <h1>Study Schedule</h1><p class="subtitle">A simple view of your upcoming deadlines.</p>
+        <div class="panel schedule-panel"><div class="panel-heading"><div><h2>Upcoming tasks</h2><p>Sorted by due date</p></div><span class="mini-badge">YOUR PLAN</span></div><div id="scheduleList"></div><div class="empty-state hidden" id="scheduleEmpty"><div class="empty-art">▣</div><strong>No upcoming tasks</strong><p>Add tasks with due dates to build your schedule.</p></div></div>
+      </section>
+      <footer class="footer">Made for focused days <span>✦</span> TaskMate Student Planner</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal-card" id="taskForm">
+      <div class="modal-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PLAN YOUR NEXT MOVE</div><h2 id="modalTitle">Create a task</h2></div><button type="button" class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+      <label class="field-label" for="taskTitle">Task title <span>*</span></label><input class="form-control" id="taskTitle" maxlength="80" placeholder="e.g. Complete DBMS assignment" required>
+      <label class="field-label" for="taskDescription">Description</label><textarea class="form-control" id="taskDescription" rows="3" maxlength="240" placeholder="Add a few details (optional)"></textarea>
+      <div class="form-row"><div><label class="field-label" for="taskSubject">Subject / Category</label><input class="form-control" id="taskSubject" maxlength="40" placeholder="e.g. Computer Networks"></div><div><label class="field-label" for="taskDueDate">Due date</label><input class="form-control" id="taskDueDate" type="date"></div></div>
+      <div class="form-row"><div><label class="field-label" for="taskPriority">Priority</label><select class="form-control" id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></div><div><label class="field-label" for="taskStatus">Status</label><select class="form-control" id="taskStatus"><option value="pending">Pending</option><option value="completed">Completed</option></select></div></div>
+      <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn" id="saveTaskButton">Save task <span>→</span></button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
